@@ -5,10 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
 <title>Hanko & Kamon Maker — your name as a Japanese crest</title>
 <meta name="description" content="Type your name and get it as ateji kanji inside a Japanese family crest (kamon) and hanko stamp. Free, no sign-up, shareable by URL.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Yuji+Syuku&family=Kaisei+Tokumin:wght@700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;font-family:Georgia,"Hiragino Mincho ProN",serif;background:#f4efe4;color:#2b2620;display:flex;flex-direction:column;align-items:center;padding:16px 8px 32px;min-height:100dvh}
-h1{font-size:23px;margin:4px 0 2px;letter-spacing:1px}
+h1{font-family:"Yuji Syuku",serif;font-size:26px;margin:4px 0 2px;letter-spacing:1px}
 .sub{font-size:13px;color:#7a6f5c;margin-bottom:12px;text-align:center}
 .panel{background:#fffdf6;border:1px solid #ddd2ba;border-radius:14px;padding:14px;width:min(96vw,560px);box-shadow:0 4px 18px #0001}
 canvas{width:100%;height:auto;display:block;border-radius:10px}
@@ -231,7 +234,7 @@ function draw(){
   const parts=nameToKanji(currentName);
   const chars=parts.map(p=>p.kanji);
   ctx.fillStyle=pal.ink; ctx.textAlign="center"; ctx.textBaseline="middle";
-  const font='"Hiragino Mincho ProN","Yu Mincho",serif';
+  const font='"Yuji Syuku","Kaisei Tokumin","Hiragino Mincho ProN","Yu Mincho",serif';
   if(chars.length<=2){
     ctx.font=`bold ${chars.length===1?170:130}px ${font}`;
     chars.forEach((ch,i)=>ctx.fillText(ch,C,C+(i-(chars.length-1)/2)*140));
@@ -299,6 +302,9 @@ if(location.hash.length>1){
   seed=Math.floor(Math.random()*999999)+1;
 }
 draw();
+if(document.fonts&&document.fonts.load){
+  Promise.all([document.fonts.load('100px "Yuji Syuku"'),document.fonts.load('700 100px "Kaisei Tokumin"')]).then(draw).catch(()=>{});
+}
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6eab04615e0d4e8c944a2d7a89e90d4f"}'></script>
 </body>
