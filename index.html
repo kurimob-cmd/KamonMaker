@@ -270,9 +270,10 @@ function draw(){
   });
   document.getElementById("shareUrl").value=shareURL();
 }
+const SHARE_BASE=/(^|\.)itch\.(io|zone)$/.test(location.hostname)?"https://kurimob-cmd.github.io/KamonMaker/":location.origin+location.pathname;/* itch iframe: share links point to GitHub Pages */
 function shareURL(){
   const data=btoa(unescape(encodeURIComponent(currentName+"|"+seed+"|"+choices.join(",")))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
-  return location.origin+location.pathname+"#"+data;
+  return SHARE_BASE+"#"+data;
 }
 function make(newSeed){
   const v=document.getElementById("name").value.trim();
