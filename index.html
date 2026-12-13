@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Hanko & Kamon Maker — your name as a Japanese crest</title>
 <meta property="og:title" content="Hanko &amp; Kamon Maker — your name as a Japanese crest">
 <meta property="og:description" content="Type your name and get it as ateji kanji inside a Japanese family crest (kamon) and hanko stamp. Free, no sign-up, shareable by URL.">
@@ -17,7 +17,7 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;font-family:Georgia,"Hiragino Mincho ProN",serif;background:#f4efe4;color:#2b2620;display:flex;flex-direction:column;align-items:center;padding:16px 8px 32px;min-height:100dvh}
 h1{font-family:"Yuji Syuku",serif;font-size:26px;margin:4px 0 2px;letter-spacing:1px}
-.sub{font-size:13px;color:#7a6f5c;margin-bottom:12px;text-align:center}
+.sub{font-size:13px;color:#655a48;margin-bottom:12px;text-align:center}
 .panel{background:#fffdf6;border:1px solid #ddd2ba;border-radius:14px;padding:14px;width:min(96vw,560px);box-shadow:0 4px 18px #0001}
 canvas{width:100%;height:auto;display:block;border-radius:10px}
 .row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
@@ -28,25 +28,31 @@ button:active{transform:translateY(1px)}
 #meaning{margin-top:12px;font-size:14px;line-height:1.7;text-align:center;min-height:24px}
 #meaning b{font-size:20px}
 .chip{background:#f4efe4;color:#2b2620;border:1px solid #ddd2ba;padding:6px 10px;font-size:13px;margin:2px}
-.motifLabel{font-size:12px;color:#7a6f5c;margin-top:12px;text-align:left}
-.motifs{display:flex;gap:6px;overflow-x:auto;padding:6px 2px 8px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.motifLabel{font-size:12.5px;color:#655a48;margin-top:12px;text-align:left}
+.motifs{display:flex;gap:8px;overflow-x:auto;padding:6px 2px 8px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
 .motifs button{flex:0 0 auto;background:#f4efe4;color:#2b2620;border:1px solid #ddd2ba;border-radius:999px;padding:7px 12px;font-size:13px}
 .motifs button.on{background:#b83a2e;border-color:#b83a2e;color:#fff}
-#shareUrl{width:100%;margin-top:10px;background:#f4efe4;color:#7a6f5c;border:1px solid #ddd2ba;border-radius:6px;padding:8px;font-size:11px;font-family:monospace}
-#msg{min-height:18px;font-size:12px;color:#b83a2e;margin-top:6px;text-align:center}
-footer{font-size:11px;color:#a2947a;margin-top:14px;text-align:center}
+#shareUrl{width:100%;margin-top:10px;background:#f4efe4;color:#655a48;border:1px solid #ddd2ba;border-radius:6px;padding:8px;font-size:12.5px;font-family:monospace}
+#msg{min-height:18px;font-size:12.5px;color:#b83a2e;margin-top:6px;text-align:center}
+footer{font-size:12.5px;color:#66573f;margin-top:14px;text-align:center}
+
+:focus-visible{outline:3px solid #b83a2e;outline-offset:2px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+button{min-height:44px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+#shareUrl{min-height:44px}
 </style>
 </head>
 <body>
 <h1>⛩️ HANKO &amp; KAMON MAKER</h1>
 <div class="sub">Your name, as ateji kanji inside a Japanese family crest</div>
 <div class="panel">
-  <canvas id="cv" width="640" height="640"></canvas>
-  <div id="meaning"></div>
+  <canvas id="cv" width="640" height="640" role="img" aria-label="Your kamon family crest"></canvas>
+  <div id="meaning" aria-live="polite"></div>
   <div class="row">
-    <input type="text" id="name" placeholder="Type your name (e.g. Emma)" maxlength="16" autocomplete="off">
+    <label class="sr-only" for="name">Your name</label><input type="text" id="name" placeholder="Type your name (e.g. Emma)" maxlength="16" autocomplete="off">
     <button id="makeBtn">MAKE</button>
-    <button id="diceBtn">🎲</button>
+    <button id="diceBtn" aria-label="Random motif">🎲</button>
   </div>
   <div class="motifLabel">KAMON MOTIF 家紋モチーフ →</div>
   <div class="motifs" id="motifs" aria-label="Kamon motif"></div>
@@ -55,10 +61,10 @@ footer{font-size:11px;color:#a2947a;margin-top:14px;text-align:center}
     <button id="shareBtn">🔗 COPY SHARE URL</button>
     <button id="xBtn">SHARE ON X</button>
   </div>
-  <input id="shareUrl" readonly>
-  <div id="msg"></div>
+  <input id="shareUrl" readonly aria-label="Share URL">
+  <div id="msg" aria-live="polite"></div>
 </div>
-<footer>100% client-side · no sign-up · your crest lives in the link itself<br>Sister tools: <a href="https://kurimob-cmd.github.io/WagaraMaker/" style="color:#8a6d3b">Wagara Maker</a> (Japanese patterns) · <a href="https://kurimob-cmd.github.io/WairoMaker/" style="color:#8a6d3b">Wairo Maker</a> (traditional colors) · <a href="https://kurimob-cmd.github.io/WaonMixer/" style="color:#8a6d3b">Waon Mixer</a> (Japanese sounds) · <a href="https://kurimob-cmd.github.io/OmamoriMaker/" style="color:#8a6d3b">Omamori Maker</a> (good-luck charm) · <a href="https://kurimob-cmd.github.io/EkinameMaker/" style="color:#8a6d3b">Ekiname Maker</a> (station sign) · <a href="https://kurimob-cmd.github.io/DarumaMaker/" style="color:#8a6d3b">Daruma Maker</a> (wish doll) · <a href="https://kurimob-cmd.github.io/ZenGarden/" style="color:#8a6d3b">Zen Garden</a> (sand garden) · <a href="https://kurimob-cmd.github.io/KingyoSukui/" style="color:#8a6d3b">Kingyo Sukui</a> (goldfish scooping) · <a href="https://kurimob-cmd.github.io/TaiyakiClicker/" style="color:#8a6d3b">Taiyaki Clicker</a> (idle clicker) · <a href="https://kurimob-cmd.github.io/BentoBuilder/" style="color:#8a6d3b">Bento Builder</a> (lunch box)</footer>
+<footer>100% client-side · no sign-up · your crest lives in the link itself<br>Sister tools: <a href="https://kurimob-cmd.github.io/WagaraMaker/" style="color:#77592c">Wagara Maker</a> (Japanese patterns) · <a href="https://kurimob-cmd.github.io/WairoMaker/" style="color:#77592c">Wairo Maker</a> (traditional colors) · <a href="https://kurimob-cmd.github.io/WaonMixer/" style="color:#77592c">Waon Mixer</a> (Japanese sounds) · <a href="https://kurimob-cmd.github.io/OmamoriMaker/" style="color:#77592c">Omamori Maker</a> (good-luck charm) · <a href="https://kurimob-cmd.github.io/EkinameMaker/" style="color:#77592c">Ekiname Maker</a> (station sign) · <a href="https://kurimob-cmd.github.io/DarumaMaker/" style="color:#77592c">Daruma Maker</a> (wish doll) · <a href="https://kurimob-cmd.github.io/ZenGarden/" style="color:#77592c">Zen Garden</a> (sand garden) · <a href="https://kurimob-cmd.github.io/KingyoSukui/" style="color:#77592c">Kingyo Sukui</a> (goldfish scooping) · <a href="https://kurimob-cmd.github.io/TaiyakiClicker/" style="color:#77592c">Taiyaki Clicker</a> (idle clicker) · <a href="https://kurimob-cmd.github.io/BentoBuilder/" style="color:#77592c">Bento Builder</a> (lunch box)</footer>
 <script>
 "use strict";
 /* ateji: romaji syllable -> [kanji, meaning] */
@@ -475,7 +481,7 @@ document.getElementById("xBtn").onclick=()=>{
 };
 const motifsEl=document.getElementById("motifs");
 function refreshMotifs(){
-  motifsEl.querySelectorAll("button").forEach((b,i)=>b.classList.toggle("on",i===currentMotif));
+  motifsEl.querySelectorAll("button").forEach((b,i)=>{b.classList.toggle("on",i===currentMotif);b.setAttribute("aria-pressed",i===currentMotif)});
   const b=motifsEl.children[currentMotif];
   if(b) motifsEl.scrollLeft=b.offsetLeft-motifsEl.clientWidth/2+b.clientWidth/2;
 }
